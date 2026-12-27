@@ -43,9 +43,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <style>
 .hero{color:#fff}
 .hero .w{padding-top:10px}
-.brand{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-align:center;padding:2px}
-.brand div{display:flex;align-items:center;gap:8px}.brand img{width:46px;height:46px;border-radius:11px;flex:none}.brand h1{font-size:32px}
-.brand p{margin:0;font-size:17px;font-weight:700;color:var(--sun);line-height:1.2}.brand small{font-size:14px;line-height:1.3}
+/* मोबाईल : नाव सर्वात वर, रेशन कार्ड पूर्ण ओळभर */
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:#fff}
+.brand img{width:52px;height:52px;border-radius:12px;flex:none}.brand h1{font-size:28px;line-height:1.1}
+.brand p{margin:0;font-size:16px;font-weight:700;color:var(--sun);line-height:1.25}.brand small{display:block;font-size:14px;line-height:1.25}
+@media(max-width:760px){.g0 .sv:nth-child(10):last-child{grid-column:1/-1;flex-direction:row;font-size:20px}.g0 .sv:nth-child(10):last-child img{width:calc((100% - 16px)/3);flex:none}}
 .find{display:block;width:100%;min-height:50px;border:0;border-radius:12px;background:#fff;color:#2b1510;padding:0 16px;margin-top:0;font-size:17px}
 .find::placeholder{color:#6d5049}
 .loc{background:#fff;color:var(--ink);border:2px solid var(--sun);border-radius:12px;margin-top:10px;padding:8px 10px}
@@ -64,6 +66,7 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;strok
 .foot{margin-top:22px;background:#1a1240;padding:14px 0;font-size:14px;color:#d6d2ea}.foot p{margin:0 0 6px}
 </style>
 <header class="hero"><div class="w"><div class="hl">
+ <div class="brand"><img id="lg2" width="52" height="52" alt=""><div><h1>जनसेवक</h1><p>शासकीय सेवांचा मदतनीस</p><small>खासगी ॲप · शासकीय नाही</small></div></div><script>document.getElementById("lg2").src=document.getElementById("lg").src</script>
  <h2 class="dk">कोणता दाखला काढायचा आहे?<br>कागदपत्रं आधी तयार करा</h2>
  <input class="find" id="q" type="search" placeholder="सेवा शोधा, उदा. उत्पन्न, रेशन" aria-label="सेवा शोधा" autocomplete="off">
  <p class="dk pv">खासगी मदत ॲप · शासकीय नाही</p>
@@ -160,7 +163,7 @@ legend{float:left;width:100%;font-weight:700;font-size:17px;padding:0;color:#4a1
  .grp h2{font-size:27px;margin-bottom:12px}.gd{gap:16px}.g0 .gd{grid-template-columns:repeat(5,minmax(0,1fr))}.g1 .gd{grid-template-columns:repeat(6,minmax(0,1fr))}
  .sv{font-size:19px;transition:transform .15s,box-shadow .15s}.sv:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,10,50,.35)}
  .sv span{padding:9px 6px}.sv small{display:block;font-size:14px;color:#006eb6;margin-top:3px}
- #list .brand{display:none}.foot{padding:20px 0}
+ .hero .brand{display:none}.foot{padding:20px 0}
  .top{background:none;border:0}.top .w{padding-block:18px 10px}.top h1{font-size:32px}.top .back{background:rgba(255,255,255,.18)}
  #one .meta{max-width:1128px;margin:16px auto 0;width:calc(100% - 32px);border-radius:16px;overflow:hidden;grid-template-columns:330px minmax(0,1fr) minmax(0,1.5fr);border:2px solid var(--sun)}
  #one .meta img{grid-row:auto;width:100%;height:210px;aspect-ratio:auto;object-fit:cover}#one .meta div{padding:14px 26px;align-self:center}#one .meta b{font-size:28px}
@@ -299,9 +302,8 @@ const T0="तहसील कार्यालय, ",OFF={income:l=>T0+l.ta,dom
 ["birth","death","marriage","namuna8"].forEach(k=>OFF[k]=l=>l.ga?`${l.ga} गावाची ग्रामपंचायत, ता. ${l.ta}`:"");
 let T=load("js-ticks",{}),A=load("js-apps",[]),cur=null;
 
-const LOGO=$("lg").src,BR=`<div class="brand"><div><img src="${LOGO}" width="46" height="46" alt=""><h1>जनसेवक</h1></div><p>शासकीय सेवांचा मदतनीस</p><small>खासगी ॲप · शासकीय नाही</small></div>`;
 function list(){const q=$("q").value.trim();const L=S.filter(s=>!q||(s.n+s.f).includes(q));
- $("list").innerHTML=L.length?G.map((t,i)=>{const x=L.filter(s=>s.g==i);return x.length?`<section class="grp g${i}"><h2>${t}</h2><div class="gd">${x.map(s=>`<a class="sv" href="#${s.k}"><img src="${IMG[s.k]}" width="400" height="300" alt="" ${s.g?'loading="lazy"':""}><span>${s.n}<small>कागदपत्रं पहा →</small></span></a>`).join("")}${i==0&&!q?BR:""}</div></section>`:""}).join(""):`<p class="empty">ही सेवा सापडली नाही. दुसरा शब्द लिहून पाहा.</p>`}
+ $("list").innerHTML=L.length?G.map((t,i)=>{const x=L.filter(s=>s.g==i);return x.length?`<section class="grp g${i}"><h2>${t}</h2><div class="gd">${x.map(s=>`<a class="sv" href="#${s.k}"><img src="${IMG[s.k]}" width="400" height="300" alt="" ${s.g?'loading="lazy"':""}><span>${s.n}<small>कागदपत्रं पहा →</small></span></a>`).join("")}</div></section>`:""}).join(""):`<p class="empty">ही सेवा सापडली नाही. दुसरा शब्द लिहून पाहा.</p>`}
 $("q").oninput=list;
 
 function count(){const s=cur,g=(s.g3||[]).map((x,i)=>[x,i]).filter(x=>x[0][1]<2);if(!g.length){$("cnt").textContent="";return}
